@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>EmojiWords — мини-игра</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="container">
+    <header class="header">
+      <h1 id="game-title">EmojiWords</h1>
+      <p class="subtitle">Угадай слова по теме — 5 уровней</p>
+    </header>
+
+    <section class="status" aria-live="polite">
+      <div id="theme-emoji" class="theme-emoji">🐱</div>
+      <div class="theme-info">
+        <div id="theme-name">Животные</div>
+        <div id="level-number">Уровень 1 / Слово 1</div>
+      </div>
+      <div class="score">Очки: <span id="score">0</span></div>
+    </section>
+
+    <section class="game-panel">
+      <div id="message" class="message" aria-live="assertive">Введите слово и нажмите «Проверить»</div>
+
+      <div class="input-row">
+        <input id="answer-input" type="text" inputmode="text" autocomplete="off" placeholder="Введите слово">
+        <button id="check-btn" class="btn">Проверить</button>
+      </div>
+
+      <div class="hint-row">
+        <button id="hint-btn" class="btn secondary">Показать подсказку</button>
+      </div>
+    </section>
+
+    <section id="end-panel" class="end-panel hidden">
+      <h2>Игра окончена!</h2>
+      <p>Ваш счёт: <strong id="final-score">0</strong></p>
+      <div class="save-score">
+        <input id="player-name" type="text" placeholder="Ваше имя" maxlength="20">
+        <button id="save-score-btn" class="btn">Сохранить в рекордах</button>
+      </div>
+      <button id="play-again-btn" class="btn tertiary">Играть снова</button>
+    </section>
+
+    <aside class="leaderboard">
+      <h3>Топ-5 игроков</h3>
+      <ol id="leaderboard-list" class="leaderboard-list"></ol>
+    </aside>
+
+    <footer class="footer">
+      <small>Мини-игра — демо. Данные хранятся в localStorage.</small>
+    </footer>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
